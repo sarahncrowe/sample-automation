@@ -32,8 +32,7 @@ test.describe('Navigation', () => {
     // "Sample Work" navigates to a separate page so it is excluded from the scroll test
     const navSections = [
       { linkName: 'About', sectionLocator: '#about-detail' },
-      { linkName: 'Experience', sectionLocator: '#experience' },
-      { linkName: 'Skills', sectionLocator: '#skills' },
+      { linkName: 'Experience & Skills', sectionLocator: '#experience' },
       { linkName: 'Contact', sectionLocator: '#contact' },
     ];
 
