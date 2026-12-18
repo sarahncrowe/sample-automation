@@ -63,8 +63,7 @@ test.describe('Content', () => {
     const home = new HomePage(page);
     const images = await home.images.all();
     for (const img of images) {
-      const naturalWidth = await img.evaluate(el => (el as HTMLImageElement).naturalWidth);
-      expect(naturalWidth).toBeGreaterThan(0);
+      await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
   });
 });
