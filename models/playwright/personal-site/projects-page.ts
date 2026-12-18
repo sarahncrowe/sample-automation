@@ -12,7 +12,6 @@ class ProjectsPage {
   readonly codePanel: Locator;
   readonly codeContent: Locator;
   readonly githubLink: Locator;
-  readonly stackBlitzLink: Locator;
   readonly backToHomeLink: Locator;
 
   readonly runHistorySection: Locator;
@@ -35,7 +34,6 @@ class ProjectsPage {
     this.codePanel = page.getByTestId('code-panel');
     this.codeContent = page.getByTestId('syntax-highlighter');
     this.githubLink = page.getByTestId('github-repo-link');
-    this.stackBlitzLink = page.getByTestId('stackblitz-section').getByRole('link');
     this.backToHomeLink = page.getByTestId('back-link');
     this.runHistorySection = page.getByTestId('run-history');
     this.playwrightCiRow = page.getByTestId('framework-ci-playwright');

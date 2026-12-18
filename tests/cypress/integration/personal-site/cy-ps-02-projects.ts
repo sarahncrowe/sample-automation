@@ -59,10 +59,6 @@ describe('Links', function () {
       .should('match', /github\.com\/sarahncrowe\/sample-automation/);
   });
 
-  it('User can open the project in StackBlitz', () => {
-    cy.get(projects.stackBlitzLink).should('be.visible');
-  });
-
   it('User can navigate back to the home page', () => {
     cy.get(projects.backToHomeLink).click();
     cy.url().should('eq', 'https://sarahncrowe.com/');

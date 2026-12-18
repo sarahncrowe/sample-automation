@@ -8,7 +8,6 @@ class PersonalSiteProjects {
   fileItems: string;
   codeContent: string;
   githubLink: string;
-  stackBlitzLink: string;
   backToHomeLink: string;
 
   constructor() {
@@ -21,7 +20,6 @@ class PersonalSiteProjects {
     this.fileItems = '[data-testid^="file-"][data-testid*="."]';
     this.codeContent = '[data-testid="syntax-highlighter"]';
     this.githubLink = '[data-testid="github-repo-link"]';
-    this.stackBlitzLink = '[data-testid="stackblitz-section"] a';
     this.backToHomeLink = '[data-testid="back-link"]';
   }
 }

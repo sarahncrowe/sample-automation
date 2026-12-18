@@ -116,11 +116,6 @@ test.describe('Links', () => {
     await expect(projects.githubLink).toHaveAttribute('href', /github\.com\/sarahncrowe\/sample-automation/);
   });
 
-  test('User can open the project in StackBlitz', async ({ page }) => {
-    const projects = new ProjectsPage(page);
-    await expect(projects.stackBlitzLink).toBeVisible();
-  });
-
   test('User can navigate back to the home page', async ({ page }) => {
     const projects = new ProjectsPage(page);
     await projects.backToHomeLink.click();
