@@ -24,6 +24,9 @@ class PersonalSiteHome {
   modalPrev: string;
   modalNext: string;
   darkModeToggle: string;
+  skillTags: string;
+  skillLinks: string;
+  practicesSkills: string;
 
   constructor() {
     this.nav = '[data-testid="navbar"]';
@@ -51,6 +54,10 @@ class PersonalSiteHome {
     this.modalPrev = '[data-testid="modal-prev"]';
     this.modalNext = '[data-testid="modal-next"]';
     this.darkModeToggle = '[data-testid="dark-mode-toggle"]';
+    this.skillTags = '[data-testid="skill-tag"]';
+    // skill pills share one testid; those with a website render as links, the rest as plain text
+    this.skillLinks = 'a[data-testid="skill-tag"]';
+    this.practicesSkills = '[data-testid="skills-category-practices"]';
   }
 
   experienceCard(index: number): string {

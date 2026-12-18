@@ -27,6 +27,8 @@ class HomePage {
   readonly modalPrev: Locator;
   readonly modalNext: Locator;
   readonly darkModeToggle: Locator;
+  readonly skillLinks: Locator;
+  readonly practicesSkills: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -55,6 +57,9 @@ class HomePage {
     this.modalPrev = page.getByTestId('modal-prev');
     this.modalNext = page.getByTestId('modal-next');
     this.darkModeToggle = page.getByTestId('dark-mode-toggle');
+    // skill pills share one testid; those with a website render as links, the rest as plain text
+    this.skillLinks = page.locator('a[data-testid="skill-tag"]');
+    this.practicesSkills = page.getByTestId('skills-category-practices');
   }
 }
 
