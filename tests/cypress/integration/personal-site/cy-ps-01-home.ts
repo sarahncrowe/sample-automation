@@ -28,8 +28,7 @@ describe('Navigation', function () {
   it('User can navigate to page sections', () => {
     const navSections = [
       { linkName: 'About', sectionId: '#about-detail' },
-      { linkName: 'Experience', sectionId: '#experience' },
-      { linkName: 'Skills', sectionId: '#skills' },
+      { linkName: 'Experience & Skills', sectionId: '#experience' },
       { linkName: 'Contact', sectionId: '#contact' },
     ];
 
