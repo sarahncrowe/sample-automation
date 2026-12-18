@@ -29,17 +29,72 @@ test.describe('Navigation', () => {
   });
 
   test('User can navigate to page sections', async ({ page }) => {
-    // "Sample Work" navigates to a separate page so it is excluded from the scroll test
+    // "Using AI" and "Sample Work" navigate to separate pages so they are excluded from the scroll test
+    // About is last because it starts right at the bottom edge of the screen; in this order every link has to scroll
     const navSections = [
-      { linkName: 'About', sectionLocator: '#about-detail' },
       { linkName: 'Experience & Skills', sectionLocator: '#experience' },
       { linkName: 'Contact', sectionLocator: '#contact' },
+      { linkName: 'About', sectionLocator: '#about-detail' },
     ];
 
     for (const { linkName, sectionLocator } of navSections) {
       await page.getByRole('navigation').getByRole('link', { name: linkName }).click();
       await expect(page.locator(sectionLocator)).toBeInViewport();
     }
+  });
+
+  test('User can navigate to the Using AI page', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.usingAINavLink.click();
+    await expect(page).toHaveURL('/using-ai');
+  });
+
+  test('User can navigate to the projects page', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.projectsNavLink.click();
+    await expect(page).toHaveURL('/projects');
+  });
+});
+
+test.describe('Mobile Menu', () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test('User can open the mobile menu', async ({ page }) => {
+    const home = new HomePage(page);
+    await expect(home.mobileMenu).toBeHidden();
+    await home.mobileMenuToggle.click();
+    await expect(home.mobileMenu).toBeVisible();
+  });
+
+  test('User can navigate to page sections', async ({ page }) => {
+    const home = new HomePage(page);
+    // About is last because it starts right at the bottom edge of the screen; in this order every link has to scroll
+    const navSections = [
+      { linkId: 'experience', sectionLocator: '#experience' },
+      { linkId: 'contact', sectionLocator: '#contact' },
+      { linkId: 'about', sectionLocator: '#about-detail' },
+    ];
+
+    for (const { linkId, sectionLocator } of navSections) {
+      await home.mobileMenuToggle.click();
+      await home.mobileNavLink(linkId).click();
+      await expect(home.mobileMenu).toBeHidden();
+      await expect(page.locator(sectionLocator)).toBeInViewport();
+    }
+  });
+
+  test('User can navigate to the Using AI page', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.mobileMenuToggle.click();
+    await home.mobileNavLink('using-ai').click();
+    await expect(page).toHaveURL('/using-ai');
+  });
+
+  test('User can navigate to the projects page', async ({ page }) => {
+    const home = new HomePage(page);
+    await home.mobileMenuToggle.click();
+    await home.mobileNavLink('projects').click();
+    await expect(page).toHaveURL('/projects');
   });
 });
 
@@ -60,8 +115,9 @@ test.describe('Content', () => {
 
   test('User can see all images', async ({ page }) => {
     const home = new HomePage(page);
-    const images = await home.images.all();
-    for (const img of images) {
+    // .all() does not wait, so without this check the test would pass with no images on the page
+    await expect(home.images.first()).toBeVisible();
+    for (const img of await home.images.all()) {
       await expect.poll(() => img.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     }
   });
@@ -180,6 +236,11 @@ test.describe('Skills', () => {
       { skill: 'Playwright', href: 'https://playwright.dev' },
       { skill: 'TypeScript', href: 'https://www.typescriptlang.org' },
       { skill: 'Docker', href: 'https://www.docker.com' },
+      { skill: 'Postman', href: 'https://www.postman.com' },
+      { skill: 'Braintrust', href: 'https://www.braintrust.dev' },
+      { skill: 'Datadog', href: 'https://www.datadoghq.com' },
+      { skill: 'Sentry', href: 'https://sentry.io' },
+      { skill: 'Metabase', href: 'https://www.metabase.com' },
     ];
 
     for (const { skill, href } of expectedLinks) {

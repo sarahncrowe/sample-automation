@@ -3,6 +3,12 @@ import { Selector } from 'testcafe';
 class PersonalSiteHome {
   nav: Selector;
   navBrand: Selector;
+  navLinks: Selector;
+  usingAINavLink: Selector;
+  projectsNavLink: Selector;
+  mobileMenuToggle: Selector;
+  mobileMenu: Selector;
+  mobileNavLink: (id: string) => Selector;
   heroSection: Selector;
   aboutSection: Selector;
   experienceSection: Selector;
@@ -30,6 +36,12 @@ class PersonalSiteHome {
   constructor() {
     this.nav = Selector('[data-testid="navbar"]');
     this.navBrand = Selector('[data-testid="nav-brand"]');
+    this.navLinks = Selector('[data-testid="nav-links"] a');
+    this.usingAINavLink = Selector('[data-testid="nav-link-using-ai"]');
+    this.projectsNavLink = Selector('[data-testid="nav-link-projects"]');
+    this.mobileMenuToggle = Selector('[data-testid="mobile-menu-toggle"]');
+    this.mobileMenu = Selector('[data-testid="mobile-menu"]');
+    this.mobileNavLink = (id: string) => Selector(`[data-testid="mobile-nav-link-${id}"]`);
     this.heroSection = Selector('[data-testid="hero-section"]');
     this.aboutSection = Selector('[data-testid="about-section"]');
     this.experienceSection = Selector('[data-testid="experience-section"]');
