@@ -2,6 +2,10 @@ class PersonalSiteHome {
   nav: string;
   navBrand: string;
   navLinks: string;
+  usingAINavLink: string;
+  projectsNavLink: string;
+  mobileMenuToggle: string;
+  mobileMenu: string;
   heroSection: string;
   aboutSection: string;
   experienceSection: string;
@@ -32,6 +36,10 @@ class PersonalSiteHome {
     this.nav = '[data-testid="navbar"]';
     this.navBrand = '[data-testid="nav-brand"]';
     this.navLinks = '[data-testid="nav-links"] a';
+    this.usingAINavLink = '[data-testid="nav-link-using-ai"]';
+    this.projectsNavLink = '[data-testid="nav-link-projects"]';
+    this.mobileMenuToggle = '[data-testid="mobile-menu-toggle"]';
+    this.mobileMenu = '[data-testid="mobile-menu"]';
     this.heroSection = '[data-testid="hero-section"]';
     this.aboutSection = '[data-testid="about-section"]';
     this.experienceSection = '[data-testid="experience-section"]';
@@ -58,6 +66,10 @@ class PersonalSiteHome {
     // skill pills share one testid; those with a website render as links, the rest as plain text
     this.skillLinks = 'a[data-testid="skill-tag"]';
     this.practicesSkills = '[data-testid="skills-category-practices"]';
+  }
+
+  mobileNavLink(id: string): string {
+    return `[data-testid="mobile-nav-link-${id}"]`;
   }
 
   experienceCard(index: number): string {

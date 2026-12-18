@@ -26,16 +26,75 @@ describe('Navigation', function () {
   });
 
   it('User can navigate to page sections', () => {
+    // About is last because it starts right at the bottom edge of the screen; in this order every link has to scroll
     const navSections = [
-      { linkName: 'About', sectionId: '#about-detail' },
       { linkName: 'Experience & Skills', sectionId: '#experience' },
       { linkName: 'Contact', sectionId: '#contact' },
+      { linkName: 'About', sectionId: '#about-detail' },
     ];
 
     navSections.forEach(({ linkName, sectionId }) => {
       cy.get(home.navLinks).contains(linkName).click();
-      cy.get(sectionId).should('be.visible');
+      // 'be.visible' also passes for sections that are scrolled off screen, so check the position instead
+      // (the default Cypress screen is 660px tall)
+      cy.get(sectionId).should($section => {
+        expect($section[0].getBoundingClientRect().top).to.be.within(-1, 659);
+      });
     });
+  });
+
+  it('User can navigate to the Using AI page', () => {
+    cy.get(home.usingAINavLink).click();
+    cy.location('pathname').should('eq', '/using-ai');
+  });
+
+  it('User can navigate to the projects page', () => {
+    cy.get(home.projectsNavLink).click();
+    cy.location('pathname').should('eq', '/projects');
+  });
+});
+
+describe('Mobile Menu', function () {
+  // Cypress resets the viewport to its default size before each test
+  beforeEach(() => {
+    cy.viewport(390, 844);
+  });
+
+  it('User can open the mobile menu', () => {
+    cy.get(home.mobileMenu).should('not.be.visible');
+    cy.get(home.mobileMenuToggle).click();
+    cy.get(home.mobileMenu).should('be.visible');
+  });
+
+  it('User can navigate to page sections', () => {
+    // About is last because it starts right at the bottom edge of the screen; in this order every link has to scroll
+    const navSections = [
+      { linkId: 'experience', sectionId: '#experience' },
+      { linkId: 'contact', sectionId: '#contact' },
+      { linkId: 'about', sectionId: '#about-detail' },
+    ];
+
+    navSections.forEach(({ linkId, sectionId }) => {
+      cy.get(home.mobileMenuToggle).click();
+      cy.get(home.mobileNavLink(linkId)).click();
+      cy.get(home.mobileMenu).should('not.be.visible');
+      // 'be.visible' also passes for sections that are scrolled off screen, so check the position instead
+      cy.get(sectionId).should($section => {
+        expect($section[0].getBoundingClientRect().top).to.be.within(-1, 843);
+      });
+    });
+  });
+
+  it('User can navigate to the Using AI page', () => {
+    cy.get(home.mobileMenuToggle).click();
+    cy.get(home.mobileNavLink('using-ai')).click();
+    cy.location('pathname').should('eq', '/using-ai');
+  });
+
+  it('User can navigate to the projects page', () => {
+    cy.get(home.mobileMenuToggle).click();
+    cy.get(home.mobileNavLink('projects')).click();
+    cy.location('pathname').should('eq', '/projects');
   });
 });
 
@@ -166,6 +225,11 @@ describe('Skills', function () {
       { skill: 'Playwright', href: 'https://playwright.dev' },
       { skill: 'TypeScript', href: 'https://www.typescriptlang.org' },
       { skill: 'Docker', href: 'https://www.docker.com' },
+      { skill: 'Postman', href: 'https://www.postman.com' },
+      { skill: 'Braintrust', href: 'https://www.braintrust.dev' },
+      { skill: 'Datadog', href: 'https://www.datadoghq.com' },
+      { skill: 'Sentry', href: 'https://sentry.io' },
+      { skill: 'Metabase', href: 'https://www.metabase.com' },
     ];
 
     expectedLinks.forEach(({ skill, href }) => {

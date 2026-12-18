@@ -5,6 +5,10 @@ class HomePage {
   readonly nav: Locator;
   readonly navBrand: Locator;
   readonly navLinks: Locator;
+  readonly usingAINavLink: Locator;
+  readonly projectsNavLink: Locator;
+  readonly mobileMenuToggle: Locator;
+  readonly mobileMenu: Locator;
   readonly heroSection: Locator;
   readonly aboutSection: Locator;
   readonly experienceSection: Locator;
@@ -35,6 +39,10 @@ class HomePage {
     this.nav = page.getByTestId('navbar');
     this.navBrand = page.getByTestId('nav-brand');
     this.navLinks = page.getByTestId('nav-links').getByRole('link');
+    this.usingAINavLink = page.getByTestId('nav-link-using-ai');
+    this.projectsNavLink = page.getByTestId('nav-link-projects');
+    this.mobileMenuToggle = page.getByTestId('mobile-menu-toggle');
+    this.mobileMenu = page.getByTestId('mobile-menu');
     this.heroSection = page.getByTestId('hero-section');
     this.aboutSection = page.getByTestId('about-section');
     this.experienceSection = page.getByTestId('experience-section');
@@ -60,6 +68,10 @@ class HomePage {
     // skill pills share one testid; those with a website render as links, the rest as plain text
     this.skillLinks = page.locator('a[data-testid="skill-tag"]');
     this.practicesSkills = page.getByTestId('skills-category-practices');
+  }
+
+  mobileNavLink(id: string): Locator {
+    return this.page.getByTestId(`mobile-nav-link-${id}`);
   }
 }
 
