@@ -174,6 +174,49 @@ test.describe('Experience', () => {
   });
 });
 
+test.describe('Skills', () => {
+  test('Skill pills link to the matching website', async ({ page }) => {
+    const home = new HomePage(page);
+    const expectedLinks = [
+      { skill: 'Playwright', href: 'https://playwright.dev' },
+      { skill: 'TypeScript', href: 'https://www.typescriptlang.org' },
+      { skill: 'Docker', href: 'https://www.docker.com' },
+    ];
+
+    for (const { skill, href } of expectedLinks) {
+      await expect(home.skillLinks.filter({ hasText: skill })).toHaveAttribute('href', href);
+    }
+  });
+
+  test('Linked skill pills are labelled as opening in a new tab', async ({ page }) => {
+    const home = new HomePage(page);
+    await expect(home.skillLinks.first()).toBeVisible();
+    for (const link of await home.skillLinks.all()) {
+      const name = await link.innerText();
+      await expect(link).toHaveAttribute('href', /^https:\/\//);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toHaveAttribute('aria-label', `${name} (opens in new tab)`);
+    }
+  });
+
+  test('Clicking a skill pill opens its website in a new tab', async ({ page, context }) => {
+    // Stub the external site so the test does not depend on it being up
+    await context.route('https://playwright.dev/**', route => route.fulfill({ contentType: 'text/html', body: '<h1>Playwright</h1>' }));
+    const home = new HomePage(page);
+    const popupPromise = page.waitForEvent('popup');
+    await home.skillLinks.filter({ hasText: 'Playwright' }).click();
+    const popup = await popupPromise;
+    await expect(popup).toHaveURL('https://playwright.dev/');
+  });
+
+  test('Practices skill pills are not links', async ({ page }) => {
+    const home = new HomePage(page);
+    await expect(home.practicesSkills.getByTestId('skill-tag').first()).toBeVisible();
+    await expect(home.practicesSkills.getByRole('link')).toHaveCount(0);
+  });
+});
+
 test.describe('Dark Mode', () => {
   test.beforeEach(async ({ page }) => {
     await page.evaluate(() => localStorage.setItem('theme', 'light'));

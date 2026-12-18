@@ -24,6 +24,8 @@ class PersonalSiteHome {
   modalPrev: Selector;
   modalNext: Selector;
   darkModeToggle: Selector;
+  skillLinks: Selector;
+  practicesSkills: Selector;
 
   constructor() {
     this.nav = Selector('[data-testid="navbar"]');
@@ -49,6 +51,9 @@ class PersonalSiteHome {
     this.modalPrev = Selector('[data-testid="modal-prev"]');
     this.modalNext = Selector('[data-testid="modal-next"]');
     this.darkModeToggle = Selector('[data-testid="dark-mode-toggle"]');
+    // skill pills share one testid; those with a website render as links, the rest as plain text
+    this.skillLinks = Selector('a[data-testid="skill-tag"]');
+    this.practicesSkills = Selector('[data-testid="skills-category-practices"]');
   }
 }
 

@@ -144,6 +144,42 @@ test('ArrowLeft key navigates to the previous card', async t => {
   await t.expect(home.modalTitle.innerText).notEql(secondTitle).expect(home.modalPrev.exists).notOk();
 });
 
+// Skills
+
+test('Skill pills link to the matching website', async t => {
+  const expectedLinks = [
+    { skill: 'Playwright', href: 'https://playwright.dev' },
+    { skill: 'TypeScript', href: 'https://www.typescriptlang.org' },
+    { skill: 'Docker', href: 'https://www.docker.com' },
+  ];
+
+  for (const { skill, href } of expectedLinks) {
+    await t.expect(home.skillLinks.withExactText(skill).getAttribute('href')).eql(href);
+  }
+});
+
+test('Linked skill pills are labelled as opening in a new tab', async t => {
+  await t.expect(home.skillLinks.count).gt(0);
+  const count = await home.skillLinks.count;
+  for (let i = 0; i < count; i++) {
+    const link = home.skillLinks.nth(i);
+    const name = await link.innerText;
+    await t
+      .expect(link.getAttribute('href'))
+      .match(/^https:\/\//)
+      .expect(link.getAttribute('target'))
+      .eql('_blank')
+      .expect(link.getAttribute('rel'))
+      .match(/noopener/)
+      .expect(link.getAttribute('aria-label'))
+      .eql(`${name} (opens in new tab)`);
+  }
+});
+
+test('Practices skill pills are not links', async t => {
+  await t.expect(home.practicesSkills.find('[data-testid="skill-tag"]').count).gt(0).expect(home.practicesSkills.find('a').exists).notOk();
+});
+
 // Links & Contact
 
 test('GitHub link href matches github.com/sarahncrowe', async t => {

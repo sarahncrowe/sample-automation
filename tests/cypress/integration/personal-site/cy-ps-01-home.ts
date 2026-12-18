@@ -161,6 +161,40 @@ describe('Experience', function () {
   });
 });
 
+describe('Skills', function () {
+  it('Skill pills link to the matching website', () => {
+    const expectedLinks = [
+      { skill: 'Playwright', href: 'https://playwright.dev' },
+      { skill: 'TypeScript', href: 'https://www.typescriptlang.org' },
+      { skill: 'Docker', href: 'https://www.docker.com' },
+    ];
+
+    expectedLinks.forEach(({ skill, href }) => {
+      cy.contains(home.skillLinks, skill).should('have.attr', 'href', href);
+    });
+  });
+
+  // Cypress cannot follow a new tab, so the link attributes are checked instead of clicking
+  it('Linked skill pills are labelled as opening in a new tab', () => {
+    cy.get(home.skillLinks).should('have.length.greaterThan', 0);
+    cy.get(home.skillLinks).each($link => {
+      cy.wrap($link)
+        .invoke('attr', 'href')
+        .should('match', /^https:\/\//);
+      cy.wrap($link).should('have.attr', 'target', '_blank');
+      cy.wrap($link)
+        .invoke('attr', 'rel')
+        .should('match', /noopener/);
+      cy.wrap($link).should('have.attr', 'aria-label', `${$link.text()} (opens in new tab)`);
+    });
+  });
+
+  it('Practices skill pills are not links', () => {
+    cy.get(home.practicesSkills).find(home.skillTags).should('have.length.greaterThan', 0);
+    cy.get(home.practicesSkills).find('a').should('not.exist');
+  });
+});
+
 describe('Dark Mode', function () {
   beforeEach(() => {
     cy.window().then(win => win.localStorage.setItem('theme', 'light'));
